@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0ff">
+  <meta name="description" content="翻开 dsh-persona-shell 的更新手账，看看 0.5.0 到 0.5.4，聊天、阅读与人格怎样一点点长大。">
+  <title>dsh-persona-shell 0.5.4 · 版本手账</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="details.css">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="lab-widgets.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="edition.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/lucide.min.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="experience.js"></script>
+  <script defer src="playground.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body data-persona="dafeiyu">
+  <a class="skip-link" href="#journey">跳到版本更新</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="persona shell 首页"><span class="brand-mark"><img src="assets/icon.png" width="44" height="44" alt="戴锅盖的鲸鲸，dsh-persona-shell 项目图标"></span><span>persona<span class="brand-light"> / shell</span></span></a>
+    <nav class="topnav" aria-label="主导航"><a href="#journey">更新手账</a><a href="#playground">体验一下</a><a href="#changelog">完整记录</a></nav>
+    <div class="nav-actions"><button id="motionToggle" class="icon-button" type="button" aria-label="暂停页面动效" aria-pressed="false"><i data-lucide="pause"></i></button><a class="github-link" href="https://github.com/crisvollerei/dsh-persona-shell" target="_blank" rel="noreferrer"><i data-lucide="github"></i><span>GitHub</span><i data-lucide="arrow-up-right" class="small-icon"></i></a></div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap edition-cover" aria-labelledby="edition-title">
+      <div class="cover-byline"><span>PERSONA SHELL / RELEASE JOURNAL</span><time datetime="2026-11-23">2026 · 11 · 23</time></div>
+      <div class="hero-copy"><div class="edition-issue"><span>最新发布</span><b>ISSUE 05</b></div>
+        <h1 class="hero-enter" id="edition-title">dsh-persona-shell<span class="edition-version">0.5.4</span></h1>
+        <h2 class="edition-heading hero-enter">接话有序，引用有据。</h2>
+        <p class="hero-description hero-enter">有新话头的成员再开口。工作参考带回原文引句，<br>写报告时也更留意范围、审批顺序与执行状态。</p>
+        <div class="hero-actions hero-enter"><a class="button button-primary" href="#journey" data-open-chapter="0.5.4">阅读 0.5.4 <i data-lucide="arrow-down-right"></i></a><button class="button button-text" type="button" data-open-desk><i data-lucide="panels-top-left"></i>互动浮窗</button></div>
+      </div>
+      <div class="cover-credit" id="heroStage"><div class="portrait-front"><img src="assets/avatars/dafeiyu.webp" width="32" height="32" alt="大肥鱼"><div class="portrait-caption"><span>鲸鲸 / 大肥鱼</span></div></div><span>本期封面</span></div>
+    </section>
+    <section class="edition-summary wrap" aria-label="本期速读">
+      <div class="summary-index"><span>FIELD NOTES</span><strong>本期速读</strong></div>
+      <div><span class="note-index">01</span><div><h3>接话看对象</h3><p>提问已有回应后，旁听成员减少重复表态；明确邀请仍能接话。</p></div></div>
+      <div><span class="note-index">02</span><div><h3>引句有出处</h3><p>勾选「整理工作参考」，下一条消息按原文编号标明来源与轮次。</p></div></div>
+      <div><span class="note-index">03</span><div><h3>重述守边界</h3><p>识别更多范围扩大、审批顺序改变和执行状态反转的表述。</p></div></div>
+    </section>
+
+
+
+    <section class="release-ticket wrap reveal" aria-label="0.5.x 版本速览">
+      <div class="ticket-heading"><span class="ticket-stamp">0.5.x</span><div><span class="tiny-eyebrow">YOUR RELEASE PASSPORT</span><h2>从聊天室到有据可查</h2></div><span class="ticket-spark" aria-hidden="true">✳</span></div>
+      <div class="ticket-items"><a href="#journey"><i data-lucide="git-branch"></i><strong>5<span>次发布</span></strong><small>11.07 → 11.23</small></a><a href="#cast"><i data-lucide="users-round"></i><strong>5<span>位内置人格</span></strong><small>每种声音，都有自己的个性</small></a><a href="#playground"><i data-lucide="images"></i><strong>3<span>张图片 / 每条</span></strong><small>0.5.3 开始接住你的画面</small></a><a href="#workflow"><i data-lucide="file-heart"></i><strong class="ticket-original">原文<span>始终保留</span></strong><small>表达有变化，来源可回看</small></a></div>
+    </section>
+
+    <section class="journey wrap section-space" id="journey">
+      <div class="section-heading reveal"><div><span class="section-label">01 / RELEASE INDEX</span><h2>五次更新，一条时间线。</h2></div><div class="chapter-controls"><span id="chapterIndex" role="status">CHAPTER 05 / 05</span><button id="chapterPrev" type="button" aria-label="查看上一版本"><i data-lucide="arrow-left"></i></button><button id="chapterNext" type="button" aria-label="查看下一版本" disabled><i data-lucide="arrow-right"></i></button></div></div>
+      <div class="version-track reveal" role="tablist" aria-label="选择版本">
+        <button class="milestone" id="tab-050" role="tab" type="button" data-release="0.5.0" aria-selected="false" aria-controls="journeyPanel" tabindex="-1"><span class="milestone-date">NOV 07</span><span class="milestone-art art-chat"><i data-lucide="messages-square"></i><span class="art-spark">✦</span><span class="art-dot"></span></span><span class="milestone-bottom"><strong>0.5.0</strong><span>一起聊聊</span><i data-lucide="arrow-up-right"></i></span></button>
+        <button class="milestone" id="tab-051" role="tab" type="button" data-release="0.5.1" aria-selected="false" aria-controls="journeyPanel" tabindex="-1"><span class="milestone-date">NOV 10</span><span class="milestone-art art-read"><i data-lucide="book-open-text"></i><span class="art-spark">✶</span><span class="art-line"></span></span><span class="milestone-bottom"><strong>0.5.1</strong><span>慢慢读懂</span><i data-lucide="arrow-up-right"></i></span></button>
+        <button class="milestone" id="tab-052" role="tab" type="button" data-release="0.5.2" aria-selected="false" aria-controls="journeyPanel" tabindex="-1"><span class="milestone-date">NOV 12</span><span class="milestone-art art-persona"><i data-lucide="wand-sparkles"></i><span class="art-spark">✧</span><span class="art-dot"></span></span><span class="milestone-bottom"><strong>0.5.2</strong><span>更懂个性</span><i data-lucide="arrow-up-right"></i></span></button>
+        <button class="milestone" id="tab-053" role="tab" type="button" data-release="0.5.3" aria-selected="false" aria-controls="journeyPanel" tabindex="-1"><span class="milestone-date">NOV 13</span><span class="milestone-art art-image"><i data-lucide="images"></i><span class="art-spark">✳</span><span class="art-line"></span></span><span class="milestone-bottom"><strong>0.5.3</strong><span>看见更多</span><i data-lucide="arrow-up-right"></i></span></button>
+        <button class="milestone is-selected" id="tab-054" role="tab" type="button" data-release="0.5.4" aria-selected="true" aria-controls="journeyPanel" tabindex="0"><span class="milestone-date">NOV 23 <b>LATEST</b></span><span class="milestone-art"><i data-lucide="text-quote"></i></span><span class="milestone-bottom"><strong>0.5.4</strong><span>有据可查</span><i data-lucide="arrow-up-right"></i></span></button>
+      </div>
+      <div class="journey-panel reveal" id="journeyPanel" role="tabpanel" aria-labelledby="tab-054" tabindex="0"><div class="journey-panel-copy"><span class="pill" id="journeyPill">0.5.4 / 有据可查</span><h3 id="journeyTitle">接话有序，<br>引用有据。</h3><p id="journeySummary">消息等上一轮答完再依次进入时间线，工作引句注明来源和轮次。报告保留原有条件，另存的人格继承表达材料，不继承私有记忆。</p><div class="chapter-capabilities" id="chapterCapabilities" aria-label="此版本新增能力"></div><a class="inline-link" id="journeyDetail" href="#release-054">看看这一版的完整变化 <i data-lucide="arrow-right"></i></a></div><div class="journey-visual" id="journeyVisual" aria-hidden="true"></div></div>
+    </section>
+
+    <section class="cast-section wrap" id="cast">
+      <div class="cast-heading reveal"><div><span class="section-label">MEET THE LITTLE CREW</span><h2>熟悉的声音，<span>都在这里。</span></h2></div><span class="cast-side-note"><i data-lucide="mouse-pointer-2"></i> 点一张卡，听听她的口吻 <span aria-hidden="true">↘</span></span></div>
+      <aside class="hero-digest theme-console" aria-label="角色主题台">
+        <div class="console-top"><span><i data-lucide="sliders-horizontal"></i> PERSONALITY STUDIO</span><span class="live-chip"><i></i> 可交互</span></div>
+        <h2>今天，让谁陪你逛？</h2><p class="console-lede">选一种声音，也选一种页面心情。</p>
+        <div class="theme-switches" role="group" aria-label="切换角色主题">
+          <button type="button" data-theme-persona="dafeiyu" class="theme-switch is-selected" aria-pressed="true" aria-label="鲸鲸主题"><img src="assets/avatars/dafeiyu.webp" width="46" height="46" alt=""><span>鲸鲸</span></button>
+          <button type="button" data-theme-persona="dafeilong" class="theme-switch" aria-pressed="false" aria-label="大肥龙主题"><img src="assets/avatars/dafeilong.webp" width="46" height="46" alt=""><span>肥龙</span></button>
+          <button type="button" data-theme-persona="claude" class="theme-switch" aria-pressed="false" aria-label="Claude小姐主题"><img src="assets/avatars/claude.webp" width="46" height="46" alt=""><span>小克</span></button>
+          <button type="button" data-theme-persona="gemini" class="theme-switch" aria-pressed="false" aria-label="猫猫主题"><img class="gemini-avatar" src="assets/avatars/gemini.webp" width="46" height="46" alt=""><span>猫猫</span></button>
+          <button type="button" data-theme-persona="jingjing" class="theme-switch" aria-pressed="false" aria-label="小肥鱼主题"><img src="assets/avatars/jingjing.webp" width="46" height="46" alt=""><span>小肥鱼</span></button>
+        </div>
+        <div class="voice-card"><span class="voice-label">当前主理人 <b id="themePersonaName">鲸鲸</b><i data-lucide="audio-lines"></i></span><div class="chat-mini-row"><img src="assets/avatars/dafeiyu.webp" alt="" width="32" height="32"><p id="themePersonaQuote">换个喜欢的口吻，慢慢看。这份更新手账，鲸鲸陪你翻。</p></div><span class="voice-palette" aria-hidden="true"><i></i><i></i><i></i><small id="themeColorName">WISTERIA / 藤紫</small></span></div>
+        <div class="console-bottom"><span>主题 · 主视觉 · 示例同步切换</span><button type="button" id="themeReset" aria-label="恢复鲸鲸主题"><i data-lucide="rotate-ccw"></i></button></div>
+      </aside>
+      <div class="cast-grid">
+        <button class="cast-card cast-whale reveal" type="button" data-select-persona="dafeiyu"><span class="cast-number">01 / WHALE</span><div class="cast-photo"><img src="assets/avatars/dafeiyu.webp" width="512" height="512" loading="lazy" alt="大肥鱼"><span class="cast-symbol" aria-hidden="true">♡</span></div><h3>大肥鱼 <small>鲸鲸</small></h3><p>蓝发鲸鱼娘。把工作进展，讲得亲切一点。</p><span class="cast-card-footer"><span>默认人格 · 亲切转述</span><i data-lucide="arrow-up-right"></i></span></button>
+        <button class="cast-card cast-dragon reveal" type="button" data-select-persona="dafeilong"><span class="cast-number">02 / DRAGON</span><div class="cast-photo"><img src="assets/avatars/dafeilong.webp" width="512" height="512" loading="lazy" alt="大肥龙"><span class="cast-symbol" aria-hidden="true">✦</span></div><h3>大肥龙 <small>大姐大</small></h3><p>利落的白龙娘。安排清楚，也照顾你的节奏。</p><span class="cast-card-footer"><span>利落安排 · 有话直说</span><i data-lucide="arrow-up-right"></i></span></button>
+        <button class="cast-card cast-claude reveal" type="button" data-select-persona="claude"><span class="cast-number">03 / CLAUDE</span><div class="cast-photo"><img src="assets/avatars/claude.webp" width="512" height="512" loading="lazy" alt="Claude小姐"><span class="cast-symbol" aria-hidden="true">✧</span></div><h3>Claude小姐 <small>小克</small></h3><p>理性、克制。条件、依据和风险，都说分明。</p><span class="cast-card-footer"><span>条理清楚 · 认真表达</span><i data-lucide="arrow-up-right"></i></span></button>
+        <button class="cast-card cast-cat reveal" type="button" data-select-persona="gemini"><span class="cast-number">04 / GEMINI</span><div class="cast-photo cast-photo-cat"><img src="assets/avatars/gemini.webp" width="1080" height="1935" loading="lazy" alt="Gemini，猫猫"><span class="cast-symbol" aria-hidden="true">✳</span></div><h3>Gemini <small>猫猫</small></h3><p>爱接梗，点子多。一起发散，也记得分清猜想。</p><span class="cast-card-footer"><span>灵感发散 · 轻快接话</span><i data-lucide="arrow-up-right"></i></span></button>
+        <button class="cast-card cast-little reveal" type="button" data-select-persona="jingjing"><span class="cast-number">05 / LITTLE WHALE</span><div class="cast-photo"><img src="assets/avatars/jingjing.webp" width="512" height="512" loading="lazy" alt="小肥鱼"><span class="cast-symbol" aria-hidden="true">☁</span></div><h3>小肥鱼 <small>实验性</small></h3><p>转达「姐姐」的工作汇报，保留谁在做事的关系。</p><span class="cast-card-footer"><span>转达汇报 · 归属清楚</span><i data-lucide="arrow-up-right"></i></span></button>
+      </div>
+      <div class="cast-bottom-note"><span><i data-lucide="palette"></i> 也可以粘贴人设，生成你自己的预设。</span><a href="#journey" data-open-chapter="0.5.2">从 0.5.2 的人格生成开始 <i data-lucide="arrow-right"></i></a></div>
+    </section>
+
+    <section class="playground-section" id="playground"><div class="wrap section-space">
+      <div class="section-heading reveal"><div><span class="section-label">02 / LITTLE PLAYGROUND</span><h2>新变化，<span class="serif-accent">摸得着。</span></h2></div><p>点一点，感受这几个版本的不同。<br>这里是交互示意，不会调用模型。</p></div>
+      <div class="bento-grid">
+        <article class="bento bento-chat reveal"><div class="card-topline"><span class="mini-label"><i data-lucide="messages-square"></i> 多人格，真接话</span><span>01—03</span></div><h3>一个房间，<br>不止一种好主意。</h3><div class="persona-pickers" role="group" aria-label="选择示意角色"><button class="persona-picker is-active" type="button" data-persona="dafeiyu" aria-pressed="true" aria-label="听听鲸鲸"><img src="assets/avatars/dafeiyu.webp" width="48" height="48" loading="lazy" alt="大肥鱼"></button><button class="persona-picker" type="button" data-persona="dafeilong" aria-pressed="false" aria-label="听听大肥龙"><img src="assets/avatars/dafeilong.webp" width="48" height="48" loading="lazy" alt="大肥龙"></button><button class="persona-picker" type="button" data-persona="claude" aria-pressed="false" aria-label="听听Claude小姐"><img src="assets/avatars/claude.webp" width="48" height="48" loading="lazy" alt="Claude小姐"></button><button class="persona-picker" type="button" data-persona="gemini" aria-pressed="false" aria-label="听听猫猫"><img class="gemini-avatar" src="assets/avatars/gemini.webp" width="48" height="48" loading="lazy" alt="Gemini"></button><button class="persona-picker" type="button" data-persona="jingjing" aria-pressed="false" aria-label="听听小肥鱼"><img src="assets/avatars/jingjing.webp" width="48" height="48" loading="lazy" alt="小肥鱼"></button></div><div class="room-notes"><span class="room-note-title"><i data-lucide="pin"></i> 房间里的小约定</span><span><i data-lucide="quote"></i> 引用原话，再接着聊</span><span><i data-lucide="folder-heart"></i> 固定参考，不随切页改变</span><span><i data-lucide="coffee"></i> 有话接话，也可以先听听</span><div class="room-members"><img src="assets/avatars/claude.webp" width="22" height="22" alt=""><img src="assets/avatars/dafeilong.webp" width="22" height="22" alt=""><small>熟悉的同伴，各有各的节奏。</small></div></div><div class="demo-chat" id="personaDemo" aria-live="polite"><span class="demo-user">这一版有什么新鲜的？</span><div class="demo-reply"><img id="demoAvatar" src="assets/avatars/dafeiyu.webp" width="38" height="38" alt=""><div><span id="demoName">鲸鲸</span><p id="demoText">还在回上一句时，你的新消息会先排好队。等它进了时间线，鲸鲸再接着聊哦。</p></div></div></div><span class="demo-disclaimer">点头像换一种声音 · 示例文案</span></article>
+        <article class="bento bento-read reveal"><div class="card-topline"><span class="mini-label"><i data-lucide="columns-2"></i> 表达对照实验</span><span class="interactive-label">原文对读</span></div><h3>同一份事实，<br>两种阅读节奏。</h3><p>同一条配置说明，换一种口吻也保留原来的条件。</p><div class="compare-stage" id="compareStage" style="--split:55%"><div class="compare-document compare-base"><span class="doc-eyebrow">ORIGINAL / 原始汇报</span><h4>配置与失败回退</h4><p>默认配置位于 <code>cordis.patch.yml</code>。改写请求超时后，界面会显示原文。</p><div class="doc-note"><i data-lucide="file-check-2"></i> 原始汇报始终保留</div><span class="doc-line"></span><span class="doc-line short"></span></div><div class="compare-document compare-overlay"><span class="doc-eyebrow">PERSONA / <span id="comparePersonaName">鲸鲸版</span></span><h4>配置在哪？别担心。</h4><p id="comparePersonaText">默认配置在 <code>cordis.patch.yml</code> 里哦。改写要是超时了，鲸鲸就把原文给你看。</p><div class="doc-note"><i data-lucide="sparkles"></i> 仅口吻示例，不调用模型</div><span class="doc-line"></span><span class="doc-line short"></span></div><span class="compare-handle" aria-hidden="true"><b><i data-lucide="grip-vertical"></i></b></span><label class="sr-only" for="compareRange">拖动查看人格表达与原始汇报的比例</label><input id="compareRange" class="compare-range" type="range" min="0" max="100" value="55" aria-valuetext="人格表达 55%，原文 45%"></div><div class="compare-actions"><button type="button" data-compare-value="0">只看原文</button><button type="button" data-compare-value="50" class="is-active">两稿并读</button><button type="button" data-compare-value="100">只看人格版</button></div><button class="compare-trigger" type="button" id="compareToggle" aria-expanded="false" aria-controls="compareOriginal"><i data-lucide="info"></i><span>展开原文</span></button><p id="compareOriginal" class="compare-original" hidden>原文示意：默认配置位于 cordis.patch.yml。改写请求超时后，界面会显示原文。演示只改变表达；重要事实、条件和风险仍需对照原始报告。</p><span class="lab-caption"><i data-lucide="move-horizontal"></i> 原文与转述分别排版，保留完整句子</span></article>
+        <article class="bento bento-image reveal"><div class="card-topline"><span class="mini-label"><i data-lucide="image-plus"></i> 图片试验台</span><span class="interactive-label">选一张</span></div><h3>把画面，真的放进来。</h3><div id="imageLab"></div></article>
+        <article class="bento bento-support reveal"><div class="card-topline"><span class="mini-label"><i data-lucide="scan-search"></i> 辅助任务模拟</span><span class="interactive-label">试着启动</span></div><h3>从好奇，到有条理。</h3><div id="supportLab"></div></article>
+      </div>
+    </div></section>
+
+    <div class="reading-layout wrap">
+    <section class="workflow-section section-space" id="workflow">
+      <div class="workflow-board reveal"><div class="workflow-heading"><div><span class="section-label">BEHIND EVERY DIFFERENT VOICE</span><h2>变的是口吻，<span>保留的是事实。</span></h2></div><span class="workflow-seal"><i data-lucide="shield-check"></i> 原文可回看</span></div>
+        <div class="workflow-steps"><div class="workflow-step"><span class="workflow-step-icon"><i data-lucide="square-terminal"></i></span><div><small>01 / WORK</small><h3>照常完成工作</h3><p>助手沿用自己的提示词和工具。</p></div></div><span class="workflow-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span><div class="workflow-step"><span class="workflow-step-icon"><i data-lucide="file-text"></i></span><div><small>02 / ORIGINAL</small><h3>保留原始汇报</h3><p>工作会话继续读取真实原文。</p></div></div><span class="workflow-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span><div class="workflow-step"><span class="workflow-step-icon"><i data-lucide="speech"></i></span><div><small>03 / EXPRESSION</small><h3>换一种声音给你</h3><p>在插件侧，单独准备人格表达。</p></div></div></div>
+        <div class="expression-pair"><article class="expression-original"><div class="expression-label"><i data-lucide="file-code-2"></i> 助手原始汇报 <span>ORIGINAL</span></div><p>默认配置位于 <code>cordis.patch.yml</code>，改写超时后会显示原文。</p><span class="expression-bottom"><i data-lucide="lock-keyhole"></i> 工作会话里的原始内容</span></article><span class="expression-swap" aria-hidden="true"><i data-lucide="arrow-left-right"></i></span><article class="expression-persona"><div class="expression-label"><img src="assets/avatars/dafeiyu.webp" width="25" height="25" alt=""> 你看到的鲸鲸版 <span>PERSONA</span></div><p>默认配置在 <code>cordis.patch.yml</code> 里哦，改写要是超时了，鲸鲸就把原文给你看。</p><span class="expression-bottom"><i data-lucide="sparkles"></i> 口吻示意，实际表达由人格卡与模型决定</span></article></div>
+        <div class="workflow-footnote"><span><i data-lucide="check-check"></i> 人格版保存在插件侧</span><span><i data-lucide="history"></i> 失败时保留原文或已有稿件</span><span><i data-lucide="scan-text"></i> 重要事实、条件与风险仍需对照</span></div>
+      </div>
+    </section>
+
+    <section class="changelog section-space" id="changelog">
+      <div class="section-heading reveal"><div><span class="section-label">03 / THE CHANGELOG</span><h2>每一处认真，<br class="mobile-break">都有迹可循。</h2></div><button class="button button-outline" id="copySummary" type="button"><i data-lucide="copy"></i>复制更新摘要</button></div>
+      <div class="toolbar reveal"><div class="filter-group" role="group" aria-label="按主题筛选"><button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部 <span></span></button><button class="filter-chip" type="button" data-filter="report" aria-pressed="false">汇报与阅读 <span></span></button><button class="filter-chip" type="button" data-filter="chat" aria-pressed="false">聊天室 <span></span></button><button class="filter-chip" type="button" data-filter="persona" aria-pressed="false">人格与记忆 <span></span></button><button class="filter-chip" type="button" data-filter="stability" aria-pressed="false">稳定性 <span></span></button></div><div class="search-box"><i data-lucide="search"></i><label class="sr-only" for="searchInput">搜索更新内容</label><input id="searchInput" type="search" placeholder="找找：图片、阅读、接力…" autocomplete="off"><button id="clearSearch" type="button" aria-label="清除搜索" hidden><i data-lucide="x"></i></button></div></div>
+      <p class="result-count" id="resultCount" role="status"></p><div class="timeline" id="versionList"></div><div class="empty-state" id="emptyState" hidden><i data-lucide="search-x"></i><h3>还没有找到这个关键词</h3><p>换个词试试，或回到全部更新。</p><button class="button button-outline" id="resetFilters" type="button">清除筛选</button></div>
+      <noscript><p>请在浏览器中启用 JavaScript 查看可搜索的完整更新记录；上方已提供五个版本的核心变化。</p></noscript>
+    </section>
+    </div>
+
+    <section class="closing wrap reveal"><div class="closing-star" aria-hidden="true">✳</div><span class="section-label">A DIFFERENT VOICE. THE SAME TRUTH.</span><h2>口吻可以变，<br><span>认真始终在线。</span></h2><p>人格版留在插件里，工作会话保留原文。<br>从 0.5.0 到 0.5.4，这件事一直没有变。</p><a class="button button-dark magnetic" href="https://github.com/crisvollerei/dsh-persona-shell" target="_blank" rel="noreferrer">去仓库看看 <i data-lucide="arrow-up-right"></i></a><div class="closing-avatars" aria-hidden="true"><img src="assets/avatars/dafeiyu.webp" width="80" height="80" loading="lazy" alt=""><img src="assets/avatars/claude.webp" width="80" height="80" loading="lazy" alt=""><img class="gemini-avatar" src="assets/avatars/gemini.webp" width="80" height="80" loading="lazy" alt=""></div></section>
+  </main>
+  <footer class="footer wrap"><div><a class="brand" href="#top"><span class="brand-mark"><img src="assets/icon.png" width="44" height="44" alt="戴锅盖的鲸鲸，dsh-persona-shell 项目图标"></span><span>persona<span class="brand-light"> / shell</span></span></a><p>给 DeepSeek Harness 的助手汇报换个口吻。</p></div><div class="footer-meta"><span>RELEASE JOURNAL / 2026.11</span><p>内容依据各版本更新记录与 Git 标签，覆盖 0.5.0—0.5.4。<br>角色素材沿用原仓库，权利归原作者。<a href="https://github.com/crisvollerei/dsh-persona-shell/blob/v0.5.4/assets/avatars/README.md" target="_blank" rel="noreferrer">素材说明 ↗</a></p></div></footer>
+  <aside class="experience-dock" aria-label="互动工作台"><button type="button" class="dock-persona" id="dockThemeJump" aria-label="回到角色主题台"><img id="dockAvatar" src="assets/avatars/dafeiyu.webp" width="30" height="30" alt=""><span id="dockPersonaName">鲸鲸陪你逛</span></button><span class="dock-divider"></span><span class="experience-count"><span class="experience-meter" id="experienceMeter" aria-hidden="true"></span><span id="experienceCount">已体验 0 / 6</span></span><button type="button" class="dock-launch" data-open-desk><i data-lucide="panels-top-left"></i><span>互动浮窗</span><kbd>↗</kbd></button></aside>
+  <section class="desk-window" id="deskWindow" role="dialog" aria-labelledby="deskWindowTitle" aria-describedby="deskWindowHelp" hidden>
+    <header class="desk-titlebar"><div class="desk-drag-handle" id="deskDragHandle" tabindex="0" role="button" aria-label="拖动浮窗标题栏，方向键移动，Home 复位"><span class="desk-status-dot"></span><i data-lucide="grip"></i><h2 id="deskWindowTitle">鲸鲸的互动浮窗</h2></div><div class="desk-window-actions"><button type="button" id="deskReset" aria-label="重置浮窗位置"><i data-lucide="rotate-ccw"></i></button><button type="button" id="deskMinimize" aria-label="最小化浮窗" aria-expanded="true"><i data-lucide="minus"></i></button><button type="button" id="deskClose" aria-label="关闭浮窗"><i data-lucide="x"></i></button></div></header>
+    <div class="desk-body" id="deskBody"><p id="deskWindowHelp" class="desk-hint"><i data-lucide="move"></i> 拖动标题栏挪一挪 · 双击复位 · 也可用方向键</p><div class="desk-preview"><div class="desk-preview-meta"><img id="deskAvatar" src="assets/avatars/dafeiyu.webp" width="42" height="42" alt=""><div><b id="deskPersonaName">鲸鲸</b><span>本地示例 / 未连接模型</span></div><span class="desk-live-badge">READY</span></div><p id="deskReply" role="status">工作照常进行，鲸鲸陪你看更新。点个话题试试，也可以把这个窗口拖到喜欢的位置。</p></div><span class="desk-topic-label">想先聊哪一件？</span><div class="desk-topics"><button type="button" data-desk-topic="release"><i data-lucide="git-branch"></i> 新版本有什么？</button><button type="button" data-desk-topic="image"><i data-lucide="images"></i> 图片怎么发？</button><button type="button" data-desk-topic="original"><i data-lucide="file-check"></i> 原文还在吗？</button></div><div class="desk-bottom"><span><i data-lucide="shield-check"></i> 仅浏览器内模拟</span><span id="deskPosition">可以拖动，也可以最小化</span></div></div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
