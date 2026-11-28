@@ -1,10 +1,56 @@
-/* Issue 05: a full-width illustrated cover and an ink-on-paper contents spread. */
-body { --news-ink:#15382f; --news-muted:#486559; --news-rule:#bdcfc4; --leaf:#14684e; --coral:#ffac98; --cover:url('assets/edition-054/dafeiyu.webp'); background:#fafbf7; }
-body[data-persona=dafeilong]{--cover:url('assets/edition-054/dafeilong.webp')}
-body[data-persona=claude]{--cover:url('assets/edition-054/claude.webp')}
-body[data-persona=gemini]{--cover:url('assets/edition-054/gemini.webp')}
-body[data-persona=jingjing]{--cover:url('assets/edition-054/jingjing.webp')}
+/* The journal keeps its paper layout between issues. The portrait follows the selected host. */
+body { --news-ink:#15382f; --news-muted:#486559; --news-rule:#bdcfc4; --leaf:#14684e; --coral:#ffac98; --cover:none; --portrait:url('assets/avatars/dafeiyu.webp'); background:#fafbf7; }
+body[data-persona=dafeilong]{--portrait:url('assets/avatars/dafeilong.webp')}
+body[data-persona=claude]{--portrait:url('assets/avatars/claude.webp')}
+body[data-persona=gemini]{--portrait:url('assets/avatars/gemini.webp')}
+body[data-persona=jingjing]{--portrait:url('assets/avatars/jingjing.webp')}
 :where(h1,h2,h3,h4,p,small,span,button,a){letter-spacing:0}
+
+/* Issue 06: a bookmarked portrait on the facing page. */
+main .hero.edition-cover { background: #f4f8f8; border-bottom-color: #a5bbc2; }
+.edition-cover .cover-illustration {
+  position: absolute;
+  inset: 0 0 0 51%;
+  z-index: -1;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e7eff2;
+  border-inline-start: 1px solid #b7c9cf;
+}
+.cover-illustration::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--portrait) center 19% / auto 117% no-repeat;
+  mix-blend-mode: multiply;
+}
+body[data-persona=gemini] .cover-illustration::before { background-size: auto 168%; background-position-y: 16%; }
+.cover-illustration::after {
+  content: '';
+  position: absolute;
+  right: 6%; top: 0;
+  width: 26px; height: 58px;
+  background: #c56c53;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.edition-cover .hero-copy .edition-version { color: #245f80; font-variant-numeric: lining-nums; }
+.edition-cover .hero-actions .button-primary { background: #214e68; }
+.edition-cover .hero-actions .button-primary:hover { background: #173e55; }
+.edition-cover .hero-copy .edition-issue span { background: #274c5c; }
+.journey #release-0-5-5 { scroll-margin-top: 96px; }
+@media (min-width:651px) and (max-width:1199px) {
+  .edition-cover .cover-illustration { left: 57%; }
+  main .journey .version-track { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width:650px) {
+  main .hero.edition-cover { padding-bottom: 178px; }
+  .edition-cover .cover-illustration { inset: auto 0 0; height: 161px; border: 0; border-top: 1px solid #c8d7db; }
+  .cover-illustration::before { background-position: 80% 45%; background-size: auto 148%; }
+  body[data-persona=gemini] .cover-illustration::before { background-size: auto 248%; }
+  .cover-illustration::after { width: 16px; height: 33px; }
+  main .journey .version-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  main .journey .milestone { min-height: 44px; border-block-end: 1px solid var(--news-rule); }
+}
 .topbar{background:#fafbf7f5;border-bottom:1px solid #c7d1c9}.topbar .brand,.topbar .brand-light{color:var(--news-ink)}.topbar .brand-light{opacity:.65}.topnav a{color:#456352}
 .hero.edition-cover{isolation:isolate;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;width:100%;max-width:none;min-height:425px;height:auto;aspect-ratio:10/3;margin:0;padding:38px max(4%,calc((100% - 2320px)/2));background:#f1f9f5 var(--cover) center/cover no-repeat;overflow:hidden;border-bottom:1px solid #9ab9a8}
 .hero.edition-cover::before{display:none}.edition-cover .hero-copy{margin:0;padding:0;max-width:55%;text-align:left}.cover-byline,.cover-credit{position:absolute;z-index:1}.cover-byline{top:22px;left:max(4%,calc((100% - 2320px)/2));display:flex;align-items:center;gap:18px;color:#345e4d;font:600 11px/1.4 Consolas,monospace}.cover-byline time{border-left:1px solid #a8bcaf;padding-left:18px}.edition-issue{display:flex;align-items:center;gap:12px;margin:11px 0 13px;color:#35594a;font:600 11px/1.5 Consolas,monospace}.edition-issue span{background:var(--news-ink);color:white;padding:3px 8px}.edition-issue b{font-weight:500}

@@ -25,13 +25,14 @@
   window.addEventListener('persona:lab-action', event => mark(event.detail?.action));
   let currentPersona = 'dafeiyu';
   const versions = releases.map(release => release.version);
-  let currentVersion = versions.at(-1);
+  let currentVersion = $('.milestone[aria-selected="true"]').dataset.release;
   const capabilities = {
     '0.5.0':[['messages-square','独立聊天室'],['repeat-2','会话接力'],['users-round','五位人格']],
     '0.5.1':[['book-open','顺畅阅读'],['quote','引用回复'],['list-ordered','统一调度']],
     '0.5.2':[['wand-sparkles','人格生成'],['scan-text','原文校验'],['speech','独立聊天语气']],
     '0.5.3':[['images','图片输入'],['scan-search','调查与推演'],['panels-top-left','浮动窗口']],
-    '0.5.4':[['list-ordered','消息排队'],['quote','整理工作参考'],['scan-text','报告校验']]
+    '0.5.4':[['list-ordered','消息排队'],['quote','整理工作参考'],['scan-text','报告校验']],
+    '0.5.5':[['bookmark','记住这句'],['messages-square','提到的人也能接话'],['repeat-2','带交接卡的接力']]
   };
   function applyTheme(name, interactive = false) {
     const theme = themes[name];
@@ -164,7 +165,7 @@
   });
   window.addEventListener('resize',()=>{if(!desk.hidden&&position)setPosition(position.x,position.y);},{passive:true});
   const replies = {
-    release:()=>`${themes[currentPersona].name}带你看 ${versions.at(-1)}：回复期间的新消息会排队。接入工作会话后，下一条消息可勾选「整理工作参考」，从引句核对来源与轮次。`,
+    release:()=>`${themes[currentPersona].name}陪你看 ${versions.at(-1)}。在自己发过的那句话旁点书签，就能记给一位人格或整个房间。下回角色带上这条记忆，点回复下方就能看到当初的原话。`,
     image:()=>`可以选图、粘贴或拖入，每条最多 3 张、单张不超过 4 MiB、合计不超过 8 MiB。这页的图片试验台只在本机预览，图片不会上传。`,
     original:()=>`原文一直留着。人格版保存在插件侧，工作会话继续读取原始汇报。你可以在这里并读两篇全文，也可以单看其中一篇。`
   };

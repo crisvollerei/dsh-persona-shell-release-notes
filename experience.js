@@ -24,10 +24,13 @@
     '0.5.1': {label: '慢慢读懂', title: '报告很长，<br>读起来可以更从容。', summary: '独立报告阅读页、重点展开、逐段顺畅阅读。多人格也有了统一调度，引用回复和工作参考的归属更清楚。', visual: '<div class="visual-book"><b>一份报告，两种阅读节奏。</b><i></i><i></i><i></i><em>原文导览 → 重点展开 → 顺畅阅读</em></div>', foot: '阅读位置恢复 / 就地核对', stamp: '完整原文，随时看'},
     '0.5.2': {label: '更懂个性', title: '聊天的你，<br>与汇报的你，各有个性。', summary: '人格生成支持多轮示例与独立聊天语气，预览里可调整聊天性别。报告校验加强，技术字面与步骤顺序都有核对入口。', visual: `<div class="visual-personas">${portraits}</div><div class="visual-form-line">聊天语气 <span></span> ${icon('check')}</div><div class="visual-form-line">汇报材料 <span></span> ${icon('check')}</div>`, foot: '独立表达材料 / 生成预览', stamp: '先核对，再保存'},
     '0.5.3': {label: '看见更多', title: '不只读文字，<br>也接住你的画面。', summary: '选图、粘贴、拖进来。聊天室开始接住图片，也能按需调查资料、深入推演；每一项辅助都可以停止。', visual: `<div class="visual-image-row"><div class="visual-image-tile">${landscape}</div><div class="visual-placeholder">+</div><div class="visual-placeholder">+</div></div>`, foot: '每条最多 3 张 / 总计 8 MiB', stamp: '图片有范围，辅助可停止'},
-    '0.5.4': {label: '有据可查', title: '接话有序，<br>引用有据。', summary: '上一轮还没说完，新消息先排队。勾选「整理工作参考」后，下一条消息用到的引句会标明来源与轮次，可以按段回看原文。', visual: `<div class="visual-book"><b>整理工作参考</b><i></i><i></i><em>原文段落 → 引句 → 来源与轮次</em></div>`, foot: '只对下一条生效 / 引句可核对', stamp: '回到原文，看看依据'}
+    '0.5.4': {label: '有据可查', title: '接话有序，<br>引用有据。', summary: '上一轮还没说完，新消息先排队。勾选「整理工作参考」后，下一条消息用到的引句会标明来源与轮次，可以按段回看原文。', visual: `<div class="visual-book"><b>整理工作参考</b><i></i><i></i><em>原文段落 → 引句 → 来源与轮次</em></div>`, foot: '只对下一条生效 / 引句可核对', stamp: '回到原文，看看依据'},
+    '0.5.5': {label: '记住原话', title: '再聊到团子时，<br>鲸鲸记得它是谁。', summary: '你可以把「我家猫叫团子」这句原话记给鲸鲸。下回聊到团子，鲸鲸可以想起它；展开回复下的记忆，还能找到当时那句话。', visual: `<div class="visual-form-line">${icon('bookmark')} 只记给鲸鲸</div><div class="visual-book"><b>「我家猫叫团子。」</b></div><div class="visual-chat-row"><img src="assets/avatars/dafeiyu.webp" alt=""><p>团子今天又把什么推下桌啦？</p></div>`, foot: '示例对话 / 参考了 1 条记忆', stamp: '查看依据原话'}
   };
   const latestRelease = releases.at(-1);
   let selectedRelease = latestRelease.version;
+  const chapterHash = version => `#release-${version.replaceAll('.', '-')}`;
+  const linkedChapter = () => releases.find(release => chapterHash(release.version) === location.hash);
   function selectChapter(version, animate = true) {
     const chapter = chapters[version];
     if (!chapter) return;
@@ -52,8 +55,12 @@
       gsap.fromTo('.visual-stamp', {scale: .7, opacity: 0}, {scale: 1, opacity: 1, duration: .4, delay: .1, ease: 'back.out(2)', overwrite: true});
     }
   }
+  function browseChapter(version) {
+    selectChapter(version);
+    if (location.hash !== chapterHash(version)) history.replaceState(history.state, '', chapterHash(version));
+  }
   $$('.milestone').forEach(button => {
-    button.addEventListener('click', () => selectChapter(button.dataset.release));
+    button.addEventListener('click', () => browseChapter(button.dataset.release));
     button.addEventListener('keydown', event => {
       const buttons = $$('.milestone');
       let next = buttons.indexOf(button);
@@ -63,7 +70,7 @@
       else if (event.key === 'End') next = buttons.length - 1;
       else return;
       event.preventDefault();
-      selectChapter(buttons[next].dataset.release);
+      browseChapter(buttons[next].dataset.release);
       buttons[next].focus();
     });
   });
@@ -73,6 +80,7 @@
     const tab = document.getElementById(`tab-${version.replaceAll('.', '')}`);
     if (!tab || !chapters[version]) return;
     selectChapter(version);
+    if (link.hash === location.hash && link.hash === chapterHash(version)) $('#journey').scrollIntoView();
     // Let the link perform its native hash navigation before moving focus to the tab.
     requestAnimationFrame(() => tab.focus({preventScroll: true}));
   }));
@@ -85,11 +93,11 @@
   });
 
   const personas = {
-    dafeiyu: {name: '鲸鲸', text: '还在回上一句时，你的新消息会先排好队。等它进了时间线，鲸鲸再接着聊哦。'},
-    dafeilong: {name: '大肥龙', text: '工作参考要看得出出处。下一条要用的话，勾上「整理工作参考」，引句的来源和轮次都能核对。'},
-    claude: {name: 'Claude小姐', text: '普通工作参考会保留原文片段、风险和条件。片段之间有省略时，会把省略位置标出来。'},
-    gemini: {name: '猫猫 / Gemini', text: '想翻回去看是谁这么说的？点引用就行，画面不会追着新气泡跑。看完再点「回到最新消息」，喵。'},
-    jingjing: {name: '小肥鱼', text: '姐姐的工作报告可以换个口吻读。顺畅阅读要是超时，原文和已有的阅读稿都还在。'}
+    dafeiyu: {name: '鲸鲸', text: '你说「我家猫叫团子」，点一下旁边的书签，选只记给鲸鲸。下回聊到团子，鲸鲸就知道你说的是谁啦。'},
+    dafeilong: {name: '大肥龙', text: '轮到我接手汇报？把还要确认的事写进交接卡。第一份我会接着讲，做了什么、是谁做的，都按原报告来。'},
+    claude: {name: 'Claude小姐', text: '要核对我刚才参考了哪条记忆，可以展开回复下方的记录。看过原话，发现记错了，就在那里更正或撤销。'},
+    gemini: {name: '猫猫 / Gemini', text: '你在问鲸鲸，顺嘴提到了猫猫的事？现在也有机会轮到猫猫接一句啦，喵。'},
+    jingjing: {name: '小肥鱼', text: '姐姐跑完了测试，我来把结果讲给你听。开了严格转述，遇到说不清是谁做的那句，还会提醒你回去核对。'}
   };
   function selectPersona(name, interactive = true) {
     const persona = personas[name];
@@ -127,7 +135,9 @@
     $('#versionList').innerHTML = filtered.slice().reverse().map(release => {
       const id = release.version.replaceAll('.', '');
       const open = openedVersions.has(release.version) || Boolean(searchTerm);
-      return `<article id="release-${id}" class="version-card ${open ? 'is-open' : ''}" data-version="${release.version}"><button class="version-summary" type="button" aria-expanded="${open}" aria-controls="body-${id}"><span class="version-meta"><span class="version-number">${release.version}</span><span class="version-date">${release.date}</span></span><span class="version-heading"><h3>${html(release.title)}</h3><p>${html(release.summary)}</p></span><span class="version-toggle-icon">${icon('plus')}</span></button><div class="version-body" id="body-${id}" ${open ? '' : 'hidden'}><div class="version-columns">${release.groups.map(group => `<section class="change-group"><h4>${html(group.title)}</h4><ul>${group.items.map(item => `<li>${html(item)}</li>`).join('')}</ul></section>`).join('')}</div><div class="version-tags">${release.tags.map(tag => `<span class="version-tag">${html(tag)}</span>`).join('')}</div><a class="version-evidence" href="https://github.com/crisvollerei/dsh-persona-shell/blob/v${release.version}/CHANGELOG.md" target="_blank" rel="noreferrer">查看此版本原始更新记录 ${icon('arrow-up-right')}</a></div></article>`;
+      const evidenceHref = release.evidenceHref ?? `https://github.com/crisvollerei/dsh-persona-shell/blob/v${release.version}/CHANGELOG.md`;
+      const date = release.dateLabel ? `${release.dateLabel} ${release.date}` : release.date;
+      return `<article id="release-${id}" class="version-card ${open ? 'is-open' : ''}" data-version="${release.version}"><button class="version-summary" type="button" aria-expanded="${open}" aria-controls="body-${id}"><span class="version-meta"><span class="version-number">${release.version}</span><span class="version-date">${html(date)}</span></span><span class="version-heading"><h3>${html(release.title)}</h3><p>${html(release.summary)}</p></span><span class="version-toggle-icon">${icon('plus')}</span></button><div class="version-body" id="body-${id}" ${open ? '' : 'hidden'}><div class="version-columns">${release.groups.map(group => `<section class="change-group"><h4>${html(group.title)}</h4><ul>${group.items.map(item => `<li>${html(item)}</li>`).join('')}</ul></section>`).join('')}</div><div class="version-tags">${release.tags.map(tag => `<span class="version-tag">${html(tag)}</span>`).join('')}</div><a class="version-evidence" href="${html(evidenceHref)}" target="_blank" rel="noreferrer">${html(release.evidenceLabel ?? '查看此版本原始更新记录')} ${icon('arrow-up-right')}</a></div></article>`;
     }).join('');
     $('#emptyState').hidden = filtered.length > 0;
     $('#clearSearch').hidden = !searchTerm;
@@ -230,11 +240,19 @@
   window.addEventListener('scroll', () => {if (!progressPending) {progressPending = true;requestAnimationFrame(updateProgress);}}, {passive: true});
   window.addEventListener('resize', updateProgress, {passive: true});
 
-  window.PersonaShell = {selectPersona, selectChapter, notify:toast, isMotionPaused:()=>motionPaused};
+  function followChapterLink() {
+    const release = linkedChapter();
+    if (!release) return;
+    if (selectedRelease !== release.version) selectChapter(release.version, false);
+    $('#journey').scrollIntoView({behavior: 'instant'});
+  }
+  window.addEventListener('hashchange', followChapterLink);
+  window.PersonaShell = {selectPersona, selectChapter:browseChapter, notify:toast, isMotionPaused:()=>motionPaused};
   renderReleases();
-  selectChapter(latestRelease.version, false);
+  selectChapter(linkedChapter()?.version ?? latestRelease.version, false);
   selectPersona('dafeiyu', false);
   setMotionState(motionPaused);
   setupMotion();
   updateProgress();
+  if (linkedChapter()) requestAnimationFrame(followChapterLink);
 })();
