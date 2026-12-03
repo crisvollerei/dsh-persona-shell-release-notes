@@ -25,7 +25,15 @@
     '0.5.2': {label: '更懂个性', title: '聊天的你，<br>与汇报的你，各有个性。', summary: '人格生成支持多轮示例与独立聊天语气，预览里可调整聊天性别。报告校验加强，技术字面与步骤顺序都有核对入口。', visual: `<div class="visual-personas">${portraits}</div><div class="visual-form-line">聊天语气 <span></span> ${icon('check')}</div><div class="visual-form-line">汇报材料 <span></span> ${icon('check')}</div>`, foot: '独立表达材料 / 生成预览', stamp: '先核对，再保存'},
     '0.5.3': {label: '看见更多', title: '不只读文字，<br>也接住你的画面。', summary: '选图、粘贴、拖进来。聊天室开始接住图片，也能按需调查资料、深入推演；每一项辅助都可以停止。', visual: `<div class="visual-image-row"><div class="visual-image-tile">${landscape}</div><div class="visual-placeholder">+</div><div class="visual-placeholder">+</div></div>`, foot: '每条最多 3 张 / 总计 8 MiB', stamp: '图片有范围，辅助可停止'},
     '0.5.4': {label: '有据可查', title: '接话有序，<br>引用有据。', summary: '上一轮还没说完，新消息先排队。勾选「整理工作参考」后，下一条消息用到的引句会标明来源与轮次，可以按段回看原文。', visual: `<div class="visual-book"><b>整理工作参考</b><i></i><i></i><em>原文段落 → 引句 → 来源与轮次</em></div>`, foot: '只对下一条生效 / 引句可核对', stamp: '回到原文，看看依据'},
-    '0.5.5': {label: '记住原话', title: '再聊到团子时，<br>鲸鲸记得它是谁。', summary: '你可以把「我家猫叫团子」这句原话记给鲸鲸。下回聊到团子，鲸鲸可以想起它；展开回复下的记忆，还能找到当时那句话。', visual: `<div class="visual-form-line">${icon('bookmark')} 只记给鲸鲸</div><div class="visual-book"><b>「我家猫叫团子。」</b></div><div class="visual-chat-row"><img src="assets/avatars/dafeiyu.webp" alt=""><p>团子今天又把什么推下桌啦？</p></div>`, foot: '示例对话 / 参考了 1 条记忆', stamp: '查看依据原话'}
+    '0.5.5': {label: '记住原话', title: '再聊到团子时，<br>鲸鲸记得它是谁。', summary: '你可以把「我家猫叫团子」这句原话记给鲸鲸。下回聊到团子，鲸鲸可以想起它；展开回复下的记忆，还能找到当时那句话。', visual: `<div class="visual-form-line">${icon('bookmark')} 只记给鲸鲸</div><div class="visual-book"><b>「我家猫叫团子。」</b></div><div class="visual-chat-row"><img src="assets/avatars/dafeiyu.webp" alt=""><p>团子今天又把什么推下桌啦？</p></div>`, foot: '示例对话 / 参考了 1 条记忆', stamp: '查看依据原话'},
+    '0.5.6': {
+      label: '换房也记得',
+      title: '换了个房间，<br>「照旧」还是那杯冰茶。',
+      summary: '把「我平常喝冰茶」记给鲸鲸，换个私聊还可以沿用。后来改喝常温茶，进「她记得的事」看一眼原话、确认更正，下次点单就按新的习惯来。',
+      visual: `<div class="visual-form-line">${icon('bookmark')} 鲸鲸的私聊记忆</div><div class="visual-book"><b>「我平常喝冰茶。」</b></div><div class="visual-chat-row"><img src="assets/avatars/dafeiyu.webp" alt=""><p>喝的照旧？那就帮你点杯冰茶。</p></div>`,
+      foot: '示例对话 / 新开的私聊',
+      stamp: '她记得的事'
+    }
   };
   const latestRelease = releases.at(-1);
   let selectedRelease = latestRelease.version;
@@ -93,11 +101,11 @@
   });
 
   const personas = {
-    dafeiyu: {name: '鲸鲸', text: '你说「我家猫叫团子」，点一下旁边的书签，选只记给鲸鲸。下回聊到团子，鲸鲸就知道你说的是谁啦。'},
-    dafeilong: {name: '大肥龙', text: '轮到我接手汇报？把还要确认的事写进交接卡。第一份我会接着讲，做了什么、是谁做的，都按原报告来。'},
-    claude: {name: 'Claude小姐', text: '要核对我刚才参考了哪条记忆，可以展开回复下方的记录。看过原话，发现记错了，就在那里更正或撤销。'},
-    gemini: {name: '猫猫 / Gemini', text: '你在问鲸鲸，顺嘴提到了猫猫的事？现在也有机会轮到猫猫接一句啦，喵。'},
-    jingjing: {name: '小肥鱼', text: '姐姐跑完了测试，我来把结果讲给你听。开了严格转述，遇到说不清是谁做的那句，还会提醒你回去核对。'}
+    dafeiyu: {name: '鲸鲸', text: '你说平常喝冰茶，点气泡旁的书签记给鲸鲸。下次换个房间单独聊，点单喊一声「照旧」就好。'},
+    dafeilong: {name: '大肥龙', text: '让她俩各挑一道夜宵，再交给我拍板？好，我等她们说完，给你定个主意。'},
+    claude: {name: 'Claude小姐', text: '习惯变了的话，打开成员面板的「她记得的事」。你可以先对照新旧记录，确认后再更新。'},
+    gemini: {name: '猫猫 / Gemini', text: '你是问我刚才夹在中间那句吧？暗号就叫倒伞纽扣呀，喵！'},
+    jingjing: {name: '小肥鱼', text: '报告旁边的「↔」可以翻开那一段原文。要是顺畅稿碰上模型不能开思考，也可以只重试这一次。'}
   };
   function selectPersona(name, interactive = true) {
     const persona = personas[name];
