@@ -24,7 +24,22 @@ main .hero.edition-cover { background: #f4f8f8; border-bottom-color: #a5bbc2; }
   background: var(--portrait) center 19% / auto 117% no-repeat;
   mix-blend-mode: multiply;
 }
-body[data-persona=gemini] .cover-illustration::before { background-size: auto 168%; background-position-y: 16%; }
+/* Gemini uses a 1080 × 1935 full-length illustration. Keep the ears above
+   the face on wide covers and short mobile strips alike. */
+body[data-persona=gemini] .cover-illustration::before {
+  background-size: auto 252%;
+  background-position-y: 4%;
+}
+/* The square crop matches the plugin's 2.15x, top-anchored portrait.
+   Matching the image source also covers avatars swapped by the theme picker. */
+:root img[src$="/gemini.webp"] {
+  object-fit: cover;
+  object-position: 50% 3%;
+  object-view-box: xywh(289px 60px 502px 502px);
+}
+:root .cast-photo img[src$="/gemini.webp"] {
+  object-view-box: xywh(130px 36px 820px 820px);
+}
 .cover-illustration::after {
   content: '';
   position: absolute;
@@ -55,7 +70,6 @@ body[data-persona=gemini] .cover-illustration::before { background-size: auto 16
   main .hero.edition-cover { padding-bottom: 178px; }
   .edition-cover .cover-illustration { inset: auto 0 0; height: 161px; border: 0; border-top: 1px solid #c8d7db; }
   .cover-illustration::before { background-position: 80% 45%; background-size: auto 148%; }
-  body[data-persona=gemini] .cover-illustration::before { background-size: auto 248%; }
   .cover-illustration::after { width: 16px; height: 33px; }
   main .journey .milestone { min-height: 44px; border-block-end: 1px solid var(--news-rule); }
 }
