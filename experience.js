@@ -33,12 +33,22 @@
       visual: `<div class="visual-form-line">${icon('bookmark')} 鲸鲸的私聊记忆</div><div class="visual-book"><b>「我平常喝冰茶。」</b></div><div class="visual-chat-row"><img src="assets/avatars/dafeiyu.webp" alt=""><p>喝的照旧？那就帮你点杯冰茶。</p></div>`,
       foot: '示例对话 / 新开的私聊',
       stamp: '她记得的事'
+    },
+    '0.5.7': {
+      label: '通俗解释',
+      title: '测试都过了，<br>旧存档就能用吗？',
+      summary: '在「阅读报告」里点这段旁边的问号，问问旧存档。通俗解释会把测过的部分和还没试的部分分开讲。点开「原文依据」，就能核对这句话。',
+      visual: `<div class="visual-form-line">${icon('book-open')} 报告原文</div><div class="visual-book"><b>12 项单元测试通过，尚未验证旧存档兼容性。</b></div><div class="visual-chat-row"><p>代码里的小测试都过了。旧存档能不能读，还没试过。</p></div>`,
+      foot: '示例 / 本段解释',
+      stamp: '查看原文依据'
     }
   };
   const latestRelease = releases.at(-1);
   let selectedRelease = latestRelease.version;
   const chapterHash = version => `#release-${version.replaceAll('.', '-')}`;
+  const recordHash = version => `#release-${version.replaceAll('.', '')}`;
   const linkedChapter = () => releases.find(release => chapterHash(release.version) === location.hash);
+  const linkedRecord = () => releases.find(release => recordHash(release.version) === location.hash);
   function selectChapter(version, animate = true) {
     const chapter = chapters[version];
     if (!chapter) return;
@@ -53,7 +63,7 @@
     $('#journeyPill').textContent = `${version} / ${chapter.label}`;
     $('#journeyTitle').innerHTML = chapter.title;
     $('#journeySummary').textContent = chapter.summary;
-    $('#journeyDetail').href = `#release-${version.replaceAll('.', '')}`;
+    $('#journeyDetail').href = recordHash(version);
     $('#journeyVisual').innerHTML = `<span class="visual-ring"></span><span class="visual-star">✳</span><div class="visual-window"><div class="visual-window-bar"><b></b><b></b><b></b><span>PERSONA SHELL / ${version}</span></div>${chapter.visual}<div class="visual-caption"><span>${chapter.foot}</span><span>✓</span></div></div><span class="visual-stamp">${chapter.stamp}</span>`;
     refreshIcons();
     window.dispatchEvent(new CustomEvent('persona:chapter-change', {detail: {version, interactive: animate}}));
@@ -92,20 +102,31 @@
     // Let the link perform its native hash navigation before moving focus to the tab.
     requestAnimationFrame(() => tab.focus({preventScroll: true}));
   }));
-  $('#journeyDetail').addEventListener('click', () => {
-    activeFilter = 'all';
-    searchTerm = '';
-    $('#searchInput').value = '';
-    openedVersions.add(selectedRelease);
+  function revealRecord(version) {
+    const card = $(recordHash(version));
+    // A shared record link can point outside the current search or category.
+    if (activeFilter !== 'all' || searchTerm) {
+      activeFilter = 'all';
+      searchTerm = '';
+      $('#searchInput').value = '';
+    } else if (card?.classList.contains('is-open')) {
+      return card;
+    }
+    openedVersions.add(version);
     renderReleases();
+    return $(recordHash(version));
+  }
+  $('#journeyDetail').addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    revealRecord(selectedRelease);
   });
 
   const personas = {
-    dafeiyu: {name: '鲸鲸', text: '你说平常喝冰茶，点气泡旁的书签记给鲸鲸。下次换个房间单独聊，点单喊一声「照旧」就好。'},
-    dafeilong: {name: '大肥龙', text: '让她俩各挑一道夜宵，再交给我拍板？好，我等她们说完，给你定个主意。'},
-    claude: {name: 'Claude小姐', text: '习惯变了的话，打开成员面板的「她记得的事」。你可以先对照新旧记录，确认后再更新。'},
-    gemini: {name: '猫猫 / Gemini', text: '你是问我刚才夹在中间那句吧？暗号就叫倒伞纽扣呀，喵！'},
-    jingjing: {name: '小肥鱼', text: '报告旁边的「↔」可以翻开那一段原文。要是顺畅稿碰上模型不能开思考，也可以只重试这一次。'}
+    dafeiyu: {name: '鲸鲸', text: '旧存档呀？报告只说小测试过了，还没拿旧存档进游戏试呢。咱们先把这两件事分开看。'},
+    dafeilong: {name: '大肥龙', text: '先看清测了什么。程序里的小测试都过了，旧存档还没试，这事先别下结论。'},
+    claude: {name: 'Claude小姐', text: '报告确认的是 12 项单元测试通过。旧存档能否正常读取，还缺一次实际验证。'},
+    gemini: {name: '猫猫 / Gemini', text: '小测试拿了满分，旧存档那张卷子还没发呢。能不能读出来，现在还不知道，喵。'},
+    jingjing: {name: '小肥鱼', text: '我帮你翻到后半句啦，旧存档还没试过。前面通过的 12 项是程序里的小测试。'}
   };
   function selectPersona(name, interactive = true) {
     const persona = personas[name];
@@ -137,7 +158,7 @@
 
   let activeFilter = 'all';
   let searchTerm = '';
-  const openedVersions = new Set([latestRelease.version]);
+  const openedVersions = new Set([linkedRecord()?.version ?? latestRelease.version]);
   function renderReleases() {
     const filtered = releases.filter(release => (activeFilter === 'all' || release.categories.includes(activeFilter)) && (!searchTerm || [release.version, release.title, release.summary, ...release.tags, ...release.groups.flatMap(group => [group.title, ...group.items])].join(' ').toLowerCase().includes(searchTerm)));
     $('#versionList').innerHTML = filtered.slice().reverse().map(release => {
@@ -249,18 +270,21 @@
   window.addEventListener('resize', updateProgress, {passive: true});
 
   function followChapterLink() {
-    const release = linkedChapter();
+    const record = linkedRecord();
+    const release = record ?? linkedChapter();
     if (!release) return;
     if (selectedRelease !== release.version) selectChapter(release.version, false);
-    $('#journey').scrollIntoView({behavior: 'instant'});
+    const destination = record ? revealRecord(release.version) : $('#journey');
+    destination.scrollIntoView({behavior: 'instant'});
   }
   window.addEventListener('hashchange', followChapterLink);
   window.PersonaShell = {selectPersona, selectChapter:browseChapter, notify:toast, isMotionPaused:()=>motionPaused};
   renderReleases();
-  selectChapter(linkedChapter()?.version ?? latestRelease.version, false);
+  const initialRelease = linkedRecord() ?? linkedChapter();
+  selectChapter(initialRelease?.version ?? latestRelease.version, false);
   selectPersona('dafeiyu', false);
   setMotionState(motionPaused);
   setupMotion();
   updateProgress();
-  if (linkedChapter()) requestAnimationFrame(followChapterLink);
+  if (initialRelease) requestAnimationFrame(followChapterLink);
 })();

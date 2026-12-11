@@ -4,26 +4,27 @@
 
 从第一间多人格聊天室翻起，看鲸鲸和同伴们怎样接话、记住约定，也替你把工作报告讲清楚。
 
-**[打开互动手账](https://crisvollerei.github.io/dsh-persona-shell-release-notes/)** · [阅读本期 Markdown](docs/0.5.6.md) · [查看插件发行版](https://github.com/crisvollerei/dsh-persona-shell/releases)
+**[打开互动手账](https://crisvollerei.github.io/dsh-persona-shell-release-notes/)** · [阅读本期 Markdown](docs/0.5.7.md) · [查看插件发行版](https://github.com/crisvollerei/dsh-persona-shell/releases)
 
-## 本期 · 0.5.6
+## 本期 · 0.5.7
 
-**2026 年 12 月 3 日记。** 告诉鲸鲸你平常喝冰茶，换个房间与她单独聊，点单说「照旧」也可以接上。后来改喝常温，去成员面板的「她记得的事」核对新旧记录，确认后就能更新这份习惯。
+**2026 年 12 月 12 日。** 游戏模组的报告写着「12 项单元测试通过，尚未验证旧存档兼容性」。点这段旁边的问号，问一句「那我的旧存档能用吗？」就能看清程序里测过什么，还有什么得进游戏才知道。
 
 | 想了解什么 | 从这里读起 |
 | --- | --- |
-| 换个私聊还记得吗？习惯变了从哪里改？ | [跨会话记忆](docs/0.5.6.md#跨会话记忆) |
-| 同伴的问题夹在几条气泡里，谁会接着说？ | [群聊接话](docs/0.5.6.md#群聊接话) |
-| 模型不支持思考，顺畅阅读稿还能生成吗？ | [报告阅读与转述](docs/0.5.6.md#报告阅读与转述) |
-| 滚轮、深色表单、Esc 有哪些变化？ | [界面与操作](docs/0.5.6.md#界面与操作) |
+| 怎么先看结果，再追问其中一段？ | [通俗解释](docs/0.5.7.md#通俗解释) |
+| 选了一段，模型会收到哪些内容？ | [发送与保存范围](docs/0.5.7.md#发送与保存范围) |
+| 外语汇报回落原文，怎样再试一次？ | [高精度转述](docs/0.5.7.md#高精度转述) |
+| 能用自己写的报告试试人格口吻吗？ | [试说一句](docs/0.5.7.md#试说一句) |
 
-本期依据插件 `v0.5.6` 的更新记录及源码整理，对应提交 `9906abf`。安装包见插件发行页。
+本期按 [插件 v0.5.7 的更新记录](https://github.com/crisvollerei/dsh-persona-shell/blob/v0.5.7/CHANGELOG.md) 和源码整理，对应提交 `1ae13dc`。[下载这一版](https://github.com/crisvollerei/dsh-persona-shell/releases/tag/v0.5.7)。
 
 ## 版本归档
 
 | 版本 | 记录日期 | 这一期可以读到 |
 | --- | --- | --- |
-| [**0.5.6**](docs/0.5.6.md) | 2026-12-03 | 跨会话记忆与原话核对、多人接话与收口、顺畅阅读单次重试 |
+| [**0.5.7**](docs/0.5.7.md) | 2026-12-12 | 整篇和局部通俗解释、高精度转述、用自己的原文试说 |
+| [0.5.6](docs/0.5.6.md) | 2026-12-03 | 跨会话记忆与原话核对、多人接话与收口、顺畅阅读单次重试 |
 | [0.5.5](docs/0.5.5.md) | 2026-11-28 | 从用户原话保存约定和经历，群聊成员接同伴的话，接力可附交接卡 |
 | [0.5.4](https://crisvollerei.github.io/dsh-persona-shell-release-notes/#release-0-5-4) | 2026-11-23 | 新消息排队、工作引句保留来源与轮次、网页读取与报告校验 |
 | [0.5.3](https://crisvollerei.github.io/dsh-persona-shell-release-notes/#release-0-5-3) | 2026-11-13 | 图片进入聊天室，调查与推演按需启用，浮窗可移动和缩放 |
@@ -45,7 +46,7 @@
 | --- | --- |
 | 封面、日期与本期速读 | `index.html`、`edition.css` |
 | 版本探索、完整记录与交互 | `app.js`、`experience.js`、`studio.js`、`playground.js` |
-| GitHub 阅读版与目录 | 本 README、[本期更新正文](docs/0.5.6.md) |
+| GitHub 阅读版与目录 | 本 README、[本期更新正文](docs/0.5.7.md) |
 | 角色素材与第三方许可 | [角色素材说明](assets/avatars/README.md)、[本地第三方库](vendor/README.md) |
 
 维护后可在浏览器里点封面的阅读按钮，检查是否打开本期；在完整记录里搜索本期的新功能，再将窗口缩窄，确认旧版本仍能切换。插件源码与安装说明见[主项目](https://github.com/crisvollerei/dsh-persona-shell)。

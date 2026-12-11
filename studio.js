@@ -33,7 +33,8 @@
     '0.5.3':[['images','图片输入'],['scan-search','调查与推演'],['panels-top-left','浮动窗口']],
     '0.5.4':[['list-ordered','消息排队'],['quote','整理工作参考'],['scan-text','报告校验']],
     '0.5.5':[['bookmark','记住这句'],['messages-square','提到的人也能接话'],['repeat-2','带交接卡的接力']],
-    '0.5.6':[['notebook-pen','跨房间记忆'],['messages-square','接话与收口'],['book-open','顺畅阅读重试']]
+    '0.5.6':[['notebook-pen','跨房间记忆'],['messages-square','接话与收口'],['book-open','顺畅阅读重试']],
+    '0.5.7':[['book-open','通俗解释'],['scan-text','高精度转述'],['quote','自定义试说']]
   };
   function applyTheme(name, interactive = false) {
     const theme = themes[name];
@@ -166,7 +167,7 @@
   });
   window.addEventListener('resize',()=>{if(!desk.hidden&&position)setPosition(position.x,position.y);},{passive:true});
   const replies = {
-    release:()=>`${themes[currentPersona].name}陪你看 ${versions.at(-1)}。记下日常喜好，换个私聊还能接着用。要核对原话或更新习惯，可以去成员面板看「她记得的事」。`,
+    release:()=>`${themes[currentPersona].name}陪你看 ${versions.at(-1)}。在「阅读报告」里选「通俗解释」，能看整篇，也能点问号追问一段。还可以在「试说一句」里贴上自己的报告。`,
     image:()=>`可以选图、粘贴或拖入，每条最多 3 张、单张不超过 4 MiB、合计不超过 8 MiB。这页的图片试验台只在本机预览，图片不会上传。`,
     original:()=>`原文一直留着。人格版保存在插件侧，工作会话继续读取原始汇报。你可以在这里并读两篇全文，也可以单看其中一篇。`
   };
