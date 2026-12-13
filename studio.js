@@ -34,7 +34,8 @@
     '0.5.4':[['list-ordered','消息排队'],['quote','整理工作参考'],['scan-text','报告校验']],
     '0.5.5':[['bookmark','记住这句'],['messages-square','提到的人也能接话'],['repeat-2','带交接卡的接力']],
     '0.5.6':[['notebook-pen','跨房间记忆'],['messages-square','接话与收口'],['book-open','顺畅阅读重试']],
-    '0.5.7':[['book-open','通俗解释'],['scan-text','高精度转述'],['quote','自定义试说']]
+    '0.5.7':[['book-open','通俗解释'],['scan-text','高精度转述'],['quote','自定义试说']],
+    '0.5.8':[['languages','官方思考翻译'],['book-open','接着问'],['messages-square','房间讨论']]
   };
   function applyTheme(name, interactive = false) {
     const theme = themes[name];

@@ -41,6 +41,14 @@
       visual: `<div class="visual-form-line">${icon('book-open')} 报告原文</div><div class="visual-book"><b>12 项单元测试通过，尚未验证旧存档兼容性。</b></div><div class="visual-chat-row"><p>代码里的小测试都过了。旧存档能不能读，还没试过。</p></div>`,
       foot: '示例 / 本段解释',
       stamp: '查看原文依据'
+    },
+    '0.5.8': {
+      label: '思考翻译',
+      title: '思考看译文，<br>汇报听鲸鲸。',
+      summary: '在 DSH 0.3 打开「思考过程机器翻译」，展开思考行就能读译文。最终汇报交给你选的人格。想知道旧存档到底试没试过，还能接着问。',
+      visual: `<div class="visual-form-line">${icon('languages')} 思考译文 · 查看原文</div><div class="visual-book"><b>还需要检查旧存档的兼容性。</b></div><div class="visual-chat-row"><img src="assets/avatars/dafeiyu.webp" alt=""><p>鲸鲸打包好啦，旧存档还没试过哦。</p></div>`,
+      foot: '示例 / 思考行与最终汇报',
+      stamp: '阅读报告'
     }
   };
   const latestRelease = releases.at(-1);

@@ -60,11 +60,11 @@ body[data-persona=gemini] .cover-illustration::before {
 }
 @media (min-width:651px) and (max-width:1199px) {
   .edition-cover .cover-illustration { left: 57%; }
-  main .journey .version-track { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  main .journey .version-track { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 }
-@media (max-width:900px) {
-  main .journey .version-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  main .journey .milestone:nth-child(-n+4) { border-block-end: 1px solid var(--news-rule); }
+@media (max-width:999px) {
+  main .journey .version-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  main .journey .milestone:nth-child(-n+6) { border-block-end: 1px solid var(--news-rule); }
 }
 @media (max-width:650px) {
   main .hero.edition-cover { padding-bottom: 178px; }
